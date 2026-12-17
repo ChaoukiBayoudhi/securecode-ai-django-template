@@ -1,0 +1,34 @@
+{
+  "name": "SecureCode AI - Closed-Loop Pipeline",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "securecode-submit",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Analyze",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://localhost:8000/api/v1/analyze/",
+        "method": "POST"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
